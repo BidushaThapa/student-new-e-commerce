@@ -1,5 +1,4 @@
-const API_BASE_URL =
-  (import.meta.env.VITE_API_URL as string | undefined) || '/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 export class ApiError extends Error {
   constructor(

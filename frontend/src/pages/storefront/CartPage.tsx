@@ -50,7 +50,7 @@ export function CartPage() {
         <div className="mt-8">
           <EmptyState message="Your cart is empty." />
           <Link
-            className="mt-5 inline-block font-bold text-rose-700 underline"
+            className="mt-5 inline-block font-bold text-black underline"
             to="/products"
           >
             Browse products
@@ -119,7 +119,7 @@ export function CartPage() {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-slate-900 p-6 text-white">
             <strong className="text-xl">Total: ${total.toFixed(2)}</strong>
             <Link
-              className="rounded-lg bg-rose-500 px-5 py-3 font-bold"
+              className="rounded-lg bg-amber-500 px-5 py-3 font-bold text-black"
               to="/checkout"
             >
               Checkout

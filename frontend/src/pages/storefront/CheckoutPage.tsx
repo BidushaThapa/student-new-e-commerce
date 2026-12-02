@@ -39,10 +39,7 @@ export function CheckoutPage() {
     return (
       <main className="mx-auto max-w-3xl p-8">
         <ErrorMessage message="Your cart is empty." />
-        <Link
-          className="mt-4 inline-block text-rose-700 underline"
-          to="/products"
-        >
+        <Link className="mt-4 inline-block text-black underline" to="/products">
           Browse products
         </Link>
       </main>
@@ -95,7 +92,7 @@ export function CheckoutPage() {
           <p className="text-sm text-red-700">{order.error.message}</p>
         )}
         <button
-          className="w-full rounded-lg bg-rose-700 px-5 py-3 font-bold text-white disabled:opacity-50"
+          className="w-full rounded-lg bg-amber-500 px-5 py-3 font-bold text-black disabled:opacity-50"
           disabled={order.isPending}
           type="submit"
         >

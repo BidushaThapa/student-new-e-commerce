@@ -1,17 +1,20 @@
-import { IsString, IsOptional } from 'class-validator';
+import { IsEmail, IsOptional, IsString, Matches } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
   name!: string;
 
-  @IsString()
+  @IsEmail()
   email!: string;
 
   @IsString()
   password!: string;
 
   @IsString()
-  PhoneNumber?: string;
+  @Matches(/^9\d{9}$/, {
+    message: 'PhoneNumber must contain 10 digits and start with 9',
+  })
+  PhoneNumber!: string;
 
   @IsString()
   address!: string;

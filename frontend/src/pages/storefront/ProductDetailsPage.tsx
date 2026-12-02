@@ -31,7 +31,7 @@ export function ProductDetailsPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
       <Link
-        className="text-sm font-semibold text-rose-700 underline"
+        className="text-sm font-semibold text-black underline"
         to="/products"
       >
         ← Back to products
@@ -39,7 +39,7 @@ export function ProductDetailsPage() {
 
       <div className="mt-8 grid gap-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:grid-cols-2">
         {/* Product Image */}
-        <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl bg-rose-50">
+        <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl bg-amber-50">
           <ProductImage
             alt={product.name}
             className="max-h-[400px] w-full object-contain"
@@ -49,7 +49,7 @@ export function ProductDetailsPage() {
 
         {/* Product Information */}
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-rose-700">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-black">
             {product.brand}
           </p>
 
@@ -75,7 +75,7 @@ export function ProductDetailsPage() {
 
           {/* Add to Cart */}
           <button
-            className="mt-8 w-full rounded-lg bg-rose-700 px-5 py-3 font-bold text-white disabled:opacity-50"
+            className="mt-8 w-full rounded-lg bg-amber-500 px-5 py-3 font-bold text-black disabled:opacity-50"
             disabled={mutation.isPending}
             onClick={() => {
               if (!user) {

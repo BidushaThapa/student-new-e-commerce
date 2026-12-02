@@ -6,7 +6,7 @@ export type RegisterInput = {
   name: string;
   email: string;
   password: string;
-  PhoneNumber?: string;
+  PhoneNumber: string;
   address: string;
 };
 export type LoginResponse = { token: string; role: UserRole };

@@ -52,6 +52,7 @@
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "typeorm": "^0.3.26",
+    "yup": "^1.7.1",
     "zod": "^4.1.5"
   },
   "devDependencies": {
