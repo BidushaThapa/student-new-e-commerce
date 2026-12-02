@@ -45,8 +45,8 @@ export function App() {
             <h1 className="text-3xl font-bold text-slate-900">
               Page not found
             </h1>
-            <Link className="mt-4 inline-block text-rose-700 underline" to="/">
-              Return to ShopNest
+            <Link className="mt-4 inline-block text-black underline" to="/">
+              Return to CartBee
             </Link>
           </main>
         }
