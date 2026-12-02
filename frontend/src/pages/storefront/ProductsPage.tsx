@@ -22,16 +22,13 @@ export function ProductsPage() {
     <main className="mx-auto max-w-6xl px-6 py-12">
       <div className="mb-8 flex items-end justify-between">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-rose-700">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-black">
             Shop
           </p>
           <h1 className="mt-2 text-4xl font-black">Featured products</h1>
         </div>
         {user && (
-          <Link
-            className="text-sm font-bold text-rose-700 underline"
-            to="/cart"
-          >
+          <Link className="text-sm font-bold text-black underline" to="/cart">
             View cart
           </Link>
         )}
@@ -42,7 +39,7 @@ export function ProductsPage() {
             className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
             key={product.id}
           >
-            <div className="h-40 bg-rose-50">
+            <div className="h-40 bg-amber-50">
               <ProductImage
                 alt={product.name}
                 className="h-full w-full object-contain"
@@ -58,7 +55,7 @@ export function ProductsPage() {
                 {product.description}
               </p>
               <div className="mt-5 flex items-center justify-between">
-                <strong className="text-lg text-rose-700">
+                <strong className="text-lg text-black">
                   ${Number(product.price).toFixed(2)}
                 </strong>
                 <Link
