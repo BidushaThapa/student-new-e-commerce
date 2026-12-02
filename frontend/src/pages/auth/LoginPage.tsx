@@ -1,11 +1,40 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import * as yup from 'yup';
 import { useAuth } from '../../features/auth/AuthProvider';
+
+type FormValues = {
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  address: string;
+};
+
+const loginSchema = yup.object({
+  email: yup
+    .string()
+    .email('Enter a valid email address.')
+    .required('Email is required.'),
+  password: yup
+    .string()
+    .min(8, 'Password must be at least 8 characters.')
+    .required('Password is required.'),
+});
+
+const registerSchema = loginSchema.shape({
+  name: yup.string().trim().required('Name is required.'),
+  address: yup.string().trim().required('Address is required.'),
+  phone: yup
+    .string()
+    .matches(/^9\d{9}$/, 'Phone number must be 10 digits starting with 9.')
+    .required('Phone number is required.'),
+});
 
 export function LoginPage() {
   const { login, register } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormValues>({
     name: '',
     email: '',
     password: '',
@@ -13,6 +42,7 @@ export function LoginPage() {
     address: '',
   });
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -20,14 +50,17 @@ export function LoginPage() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError('');
+    setFieldErrors({});
     setBusy(true);
     try {
+      const schema = mode === 'register' ? registerSchema : loginSchema;
+      await schema.validate(form, { abortEarly: false });
       if (mode === 'register') {
         await register({
           name: form.name,
           email: form.email,
           password: form.password,
-          PhoneNumber: form.phone || undefined,
+          PhoneNumber: form.phone,
           address: form.address,
         });
         setMode('login');
@@ -52,6 +85,16 @@ export function LoginPage() {
           ? caught.message
           : 'Unable to complete request.',
       );
+      if (caught instanceof yup.ValidationError) {
+        const errors: Record<string, string> = {};
+        caught.inner.forEach((validationError) => {
+          if (validationError.path && !errors[validationError.path]) {
+            errors[validationError.path] = validationError.message;
+          }
+        });
+        setFieldErrors(errors);
+        setError('');
+      }
     } finally {
       setBusy(false);
     }
@@ -79,23 +122,31 @@ export function LoginPage() {
               Name
               <input
                 className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
-                onChange={(event) =>
-                  setForm({ ...form, name: event.target.value })
-                }
-                required
+                onChange={(event) => {
+                  setForm({ ...form, name: event.target.value });
+                  setFieldErrors({ ...fieldErrors, name: '' });
+                }}
                 value={form.name}
               />
+              {fieldErrors.name && (
+                <p className="mt-1 text-sm text-red-700">{fieldErrors.name}</p>
+              )}
             </label>
             <label className="block text-sm font-semibold">
               Address
               <input
                 className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
-                onChange={(event) =>
-                  setForm({ ...form, address: event.target.value })
-                }
-                required
+                onChange={(event) => {
+                  setForm({ ...form, address: event.target.value });
+                  setFieldErrors({ ...fieldErrors, address: '' });
+                }}
                 value={form.address}
               />
+              {fieldErrors.address && (
+                <p className="mt-1 text-sm text-red-700">
+                  {fieldErrors.address}
+                </p>
+              )}
             </label>
           </>
         )}
@@ -103,42 +154,57 @@ export function LoginPage() {
           Email
           <input
             className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
-            onChange={(event) =>
-              setForm({ ...form, email: event.target.value })
-            }
-            required
+            onChange={(event) => {
+              setForm({ ...form, email: event.target.value });
+              setFieldErrors({ ...fieldErrors, email: '' });
+            }}
             type="email"
             value={form.email}
           />
+          {fieldErrors.email && (
+            <p className="mt-1 text-sm text-red-700">{fieldErrors.email}</p>
+          )}
         </label>
         <label className="block text-sm font-semibold">
           Password
           <input
             className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
-            minLength={8}
-            onChange={(event) =>
-              setForm({ ...form, password: event.target.value })
-            }
-            required
+            onChange={(event) => {
+              setForm({ ...form, password: event.target.value });
+              setFieldErrors({ ...fieldErrors, password: '' });
+            }}
             type="password"
             value={form.password}
           />
+          {fieldErrors.password && (
+            <p className="mt-1 text-sm text-red-700">{fieldErrors.password}</p>
+          )}
         </label>
         {mode === 'register' && (
           <label className="block text-sm font-semibold">
-            Phone (optional)
+            Phone number
             <input
               className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
-              onChange={(event) =>
-                setForm({ ...form, phone: event.target.value })
-              }
+              inputMode="numeric"
+              maxLength={10}
+              onChange={(event) => {
+                setForm({
+                  ...form,
+                  phone: event.target.value.replace(/\D/g, '').slice(0, 10),
+                });
+                setFieldErrors({ ...fieldErrors, phone: '' });
+              }}
+              pattern="9[0-9]{9}"
               value={form.phone}
             />
+            {fieldErrors.phone && (
+              <p className="mt-1 text-sm text-red-700">{fieldErrors.phone}</p>
+            )}
           </label>
         )}
-        {error && <p className="text-sm text-rose-700">{error}</p>}
+        {error && <p className="text-sm text-black">{error}</p>}
         <button
-          className="w-full rounded-lg bg-rose-700 px-4 py-2 font-bold text-white disabled:opacity-50"
+          className="w-full rounded-lg bg-amber-500 px-4 py-2 font-bold text-black disabled:opacity-50"
           disabled={busy}
           type="submit"
         >
@@ -146,9 +212,10 @@ export function LoginPage() {
         </button>
       </form>
       <button
-        className="mt-5 text-sm font-semibold text-rose-700 underline"
+        className="mt-5 text-sm font-semibold text-black underline"
         onClick={() => {
           setError('');
+          setFieldErrors({});
           setMode(mode === 'login' ? 'register' : 'login');
         }}
         type="button"
