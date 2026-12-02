@@ -10,41 +10,44 @@ export function AdminLayout() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
       <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200 bg-white p-6 md:block">
-        <Link className="text-2xl font-black text-rose-700" to="/admin">
-          ShopNest Admin
+        <Link className="text-2xl font-black text-black" to="/admin">
+          CartBee Admin
         </Link>
         <nav className="mt-10 space-y-2 text-sm font-semibold">
           <Link
-            className="block rounded-lg px-3 py-2 hover:bg-rose-50"
+            className="block rounded-lg px-3 py-2 hover:bg-amber-100"
             to="/admin"
           >
             Dashboard
           </Link>
           <Link
-            className="block rounded-lg px-3 py-2 hover:bg-rose-50"
+            className="block rounded-lg px-3 py-2 hover:bg-amber-100"
             to="/admin/products"
           >
             Products
           </Link>
           <Link
-            className="block rounded-lg px-3 py-2 hover:bg-rose-50"
+            className="block rounded-lg px-3 py-2 hover:bg-amber-100"
             to="/admin/categories"
           >
             Categories
           </Link>
           <Link
-            className="block rounded-lg px-3 py-2 hover:bg-rose-50"
+            className="block rounded-lg px-3 py-2 hover:bg-amber-100"
             to="/admin/orders"
           >
             Orders
           </Link>
           <Link
-            className="block rounded-lg px-3 py-2 hover:bg-rose-50"
+            className="block rounded-lg px-3 py-2 hover:bg-amber-100"
             to="/admin/users"
           >
             Users
           </Link>
-          <Link className="block rounded-lg px-3 py-2 hover:bg-rose-50" to="/">
+          <Link
+            className="block rounded-lg px-3 py-2 hover:bg-amber-100"
+            to="/"
+          >
             View storefront
           </Link>
           <button
