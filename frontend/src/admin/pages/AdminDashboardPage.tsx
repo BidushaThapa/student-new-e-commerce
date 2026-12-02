@@ -15,7 +15,7 @@ export function AdminDashboardPage() {
   const stats = query.data;
   return (
     <section className="mx-auto max-w-6xl p-6 md:p-10">
-      <p className="text-sm font-bold uppercase tracking-[0.2em] text-rose-700">
+      <p className="text-sm font-bold uppercase tracking-[0.2em] text-black">
         Administration
       </p>
       <h1 className="mt-2 text-4xl font-black">Dashboard</h1>
@@ -27,7 +27,7 @@ export function AdminDashboardPage() {
           ['Users', stats.totalUsers, '/admin/users'],
         ].map(([label, value, href]) => (
           <Link
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-rose-300"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-amber-500"
             key={String(label)}
             to={String(href)}
           >
