@@ -3,6 +3,9 @@ import {
   IsNumber,
   ValidateNested,
   IsNotEmpty,
+  IsArray,
+  IsOptional,
+  IsUrl,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
@@ -31,4 +34,9 @@ export class CreateProductDto {
   @ValidateNested({ each: true })
   @Type(() => VariantDto)
   variant!: VariantDto[];
+
+  @IsOptional()
+  @IsArray()
+  @IsUrl({}, { each: true })
+  imageIds?: string[];
 }
