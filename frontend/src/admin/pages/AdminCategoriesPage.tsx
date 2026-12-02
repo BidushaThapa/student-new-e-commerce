@@ -52,7 +52,7 @@ export function AdminCategoriesPage() {
           onChange={(e) => setDescription(e.target.value)}
         />
         <button
-          className="rounded-lg bg-rose-700 px-4 py-3 font-bold text-white sm:col-span-2"
+          className="rounded-lg bg-amber-500 px-4 py-3 font-bold text-black sm:col-span-2"
           type="submit"
         >
           Create category
