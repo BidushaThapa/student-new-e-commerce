@@ -23,7 +23,7 @@ export type ProductInput = {
   variant: Array<{ color: string; size: string; stock: number }>;
   imageIds?: string[];
 };
-type UploadResponse = {
+type UploadedImage = {
   secure_url: string;
 };
 
@@ -46,7 +46,7 @@ export const adminApi = {
   uploadImages: (files: File[]) => {
     const body = new FormData();
     files.forEach((file) => body.append('files', file));
-    return apiFetch<UploadResponse[]>('/upload/multiple', {
+    return apiFetch<UploadedImage[]>('/upload/multiple', {
       method: 'POST',
       body,
     });

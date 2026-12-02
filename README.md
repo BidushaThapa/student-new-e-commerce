@@ -97,10 +97,10 @@ Admin dashboard CRUD is exposed by
 All admin routes require a valid JWT whose database user has role `admin`.
 
 The product form requires a name, price, description, brand, and at least one
-variant with color, size, and stock. It accepts PNG, JPEG, and GIF images up to
-5 MB each, uploads them through `/api/upload/multiple`, and saves the returned
-Cloudinary URLs in the product's `imageIds` field. Editing preserves existing
-images and appends any newly selected images.
+variant with color, size, and stock. It accepts up to 10 PNG, JPEG, or GIF
+images (5 MB maximum per image), uploads them through `/api/upload/multiple`,
+and saves the returned Cloudinary URLs in the product's `imageIds` field.
+Editing preserves existing images and appends any newly selected images.
 
 ### Login credentials
 
@@ -125,7 +125,7 @@ The `admin` role is stored in PostgreSQL, so it remains set when the API or
 frontend is restarted. You only need to promote the account again if the
 database is deleted, recreated, or reset.
 
-Until Khalti checkout and verification credentials are working, choosing
-Khalti creates a pending order and opens Khalti's public website. That redirect
-does not collect or verify payment; use cash on delivery or configure the
-integration before treating an order as paid.
+Until working Khalti checkout and verification credentials are configured,
+choosing Khalti creates an order with `pending` status and opens the public
+Khalti website. This redirect does not collect or verify payment. Use cash on
+delivery or configure the Khalti integration before treating orders as paid.

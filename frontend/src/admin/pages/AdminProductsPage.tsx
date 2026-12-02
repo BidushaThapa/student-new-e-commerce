@@ -120,13 +120,57 @@ export function AdminProductsPage() {
           value={form.brand}
           onChange={(event) => setForm({ ...form, brand: event.target.value })}
         />
-        <input
-          accept="image/png,image/jpeg,image/gif"
-          className="rounded-lg border p-3"
-          multiple
-          type="file"
-          onChange={(event) => setFiles(Array.from(event.target.files ?? []))}
-        />
+        <label className="rounded-lg border p-3 text-sm sm:col-span-2">
+          Product images (up to 10 PNG, JPG, or GIF images; max 5 MB each)
+          <input
+            accept="image/png,image/jpeg,image/gif"
+            className="mt-2 block w-full"
+            multiple
+            onChange={(event) => {
+              const selected = Array.from(event.target.files ?? []);
+              const invalidFile = selected.find(
+                (file) =>
+                  file.size > 5 * 1024 * 1024 ||
+                  !['image/png', 'image/jpeg', 'image/gif'].includes(file.type),
+              );
+              if (selected.length > 10) {
+                event.target.value = '';
+                setFiles([]);
+                setFormError('You can upload up to 10 images at once.');
+                return;
+              }
+              if (invalidFile) {
+                event.target.value = '';
+                setFiles([]);
+                setFormError('Choose PNG, JPG, or GIF images up to 5 MB each.');
+                return;
+              }
+              setFormError('');
+              setFiles(selected);
+            }}
+            type="file"
+          />
+        </label>
+        {(form.imageIds?.length || files.length > 0) && (
+          <div className="flex flex-wrap gap-3 sm:col-span-2">
+            {form.imageIds?.map((imageUrl) => (
+              <img
+                alt="Current product"
+                className="h-20 w-20 rounded-lg border object-cover"
+                key={imageUrl}
+                src={imageUrl}
+              />
+            ))}
+            {files.map((image) => (
+              <span
+                className="rounded-lg border bg-slate-50 px-3 py-2 text-sm text-slate-700"
+                key={`${image.name}-${image.lastModified}`}
+              >
+                {image.name}
+              </span>
+            ))}
+          </div>
+        )}
         <textarea
           className="rounded-lg border p-3 sm:col-span-2"
           placeholder="Description"
