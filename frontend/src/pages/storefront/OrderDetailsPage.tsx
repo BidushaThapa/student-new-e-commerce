@@ -16,7 +16,7 @@ export function OrderDetailsPage() {
   const order = query.data;
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
-      <Link className="text-sm font-bold text-rose-700 underline" to="/orders">
+      <Link className="text-sm font-bold text-black underline" to="/orders">
         ← Back to orders
       </Link>
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -25,7 +25,7 @@ export function OrderDetailsPage() {
             <p className="text-sm text-slate-500">Order #{order.id}</p>
             <h1 className="mt-1 text-3xl font-black">Order details</h1>
           </div>
-          <span className="h-fit rounded-full bg-rose-50 px-3 py-1 font-bold capitalize text-rose-700">
+          <span className="h-fit rounded-full bg-amber-100 px-3 py-1 font-bold capitalize text-black">
             {order.status}
           </span>
         </div>
