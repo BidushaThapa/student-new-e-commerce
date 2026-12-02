@@ -13,14 +13,16 @@ const migrationName = args[0];
 const migrationPath = `src/migrations/${migrationName}`;
 
 const typeormArgs = [
-  '--require', 'ts-node/register',
-  '--require', 'tsconfig-paths/register',
+  '--require',
+  'ts-node/register',
+  '--require',
+  'tsconfig-paths/register',
   './node_modules/typeorm/cli.js',
   'migration:generate',
-  '--dataSource', './typeorm.config.ts',
-  migrationPath
+  '--dataSource',
+  './typeorm.config.ts',
+  migrationPath,
 ];
 
 const child = spawn('node', typeormArgs, { stdio: 'inherit' });
 child.on('exit', (code) => process.exit(code));
-
