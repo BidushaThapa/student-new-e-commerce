@@ -21,6 +21,10 @@ export type ProductInput = {
   description: string;
   brand: string;
   variant: Array<{ color: string; size: string; stock: number }>;
+  imageIds?: string[];
+};
+type UploadedImage = {
+  secure_url: string;
 };
 
 export const adminApi = {
@@ -39,6 +43,14 @@ export const adminApi = {
     }),
   deleteProduct: (id: string) =>
     apiFetch<void>(`/admin/products/${id}`, { method: 'DELETE' }),
+  uploadImages: (files: File[]) => {
+    const body = new FormData();
+    files.forEach((file) => body.append('files', file));
+    return apiFetch<UploadedImage[]>('/upload/multiple', {
+      method: 'POST',
+      body,
+    });
+  },
   categories: () => apiFetch<Category[]>('/admin/categories'),
   createCategory: (input: Omit<Category, 'id'>) =>
     apiFetch<Category>('/admin/categories', {
