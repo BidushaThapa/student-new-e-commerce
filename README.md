@@ -48,3 +48,16 @@ npm run lint
 The backend requires database, JWT, and Cloudinary values at startup. Secrets
 must remain in local `.env` files and must not be committed or exposed to the
 React application.
+
+## Admin product images
+
+The admin product form accepts up to 10 PNG, JPG, or GIF images (5 MB maximum
+per image). Images upload to Cloudinary and their secure URLs are saved on the
+product. Configure the Cloudinary credentials in the local backend `.env`.
+
+## Khalti checkout status
+
+Until working Khalti checkout and verification credentials are configured,
+choosing Khalti creates an order with `pending` status and opens the public
+Khalti website. This redirect does not collect or verify payment. Use cash on
+delivery or configure the Khalti integration before treating orders as paid.
