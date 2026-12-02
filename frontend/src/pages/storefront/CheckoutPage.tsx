@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { shopApi } from '../../api/shopApi';
 import { ErrorMessage, Loading } from '../../components/ui/Feedback';
 import type { PaymentMethod } from '../../types/api';
-import { loadKhaltiCheckout } from './khalti';
 
 export function CheckoutPage() {
   const [shippingAddress, setShippingAddress] = useState('');
@@ -27,73 +26,12 @@ export function CheckoutPage() {
       void queryClient.invalidateQueries({ queryKey: ['cart'] });
       void queryClient.invalidateQueries({ queryKey: ['orders'] });
       if (paymentMethod === 'khalti') {
-        void startKhaltiPayment(created.id, Number(created.totalAmount)).catch(
-          (error: unknown) => {
-            window.alert(
-              error instanceof Error
-                ? error.message
-                : 'Unable to start Khalti checkout',
-            );
-          },
-        );
-      } else {
-        void navigate(`/orders/${created.id}`);
+        window.location.assign('https://khalti.com/');
+        return;
       }
+      void navigate(`/orders/${created.id}`);
     },
   });
-
-  async function startKhaltiPayment(orderId: string, total: number) {
-    const publicKey = import.meta.env.VITE_KHALTI_PUBLIC_KEY;
-    const productIdentity =
-      import.meta.env.VITE_KHALTI_PRODUCT_ID || '1234567890';
-    if (!publicKey) {
-      throw new Error('Khalti public key is not configured');
-    }
-
-    await shopApi.createPayment(orderId);
-    await loadKhaltiCheckout();
-    if (!window.KhaltiCheckout) {
-      throw new Error('Khalti checkout could not be loaded');
-    }
-
-    const checkout = new window.KhaltiCheckout({
-      publicKey,
-      productIdentity,
-      productName: 'ShopNest order',
-      productUrl: window.location.origin,
-      paymentPreference: [
-        'KHALTI',
-        'EBANKING',
-        'MOBILE_BANKING',
-        'CONNECT_IPS',
-        'SCT',
-      ],
-      eventHandler: {
-        onSuccess: (payload) => {
-          void verifyKhaltiPayment(orderId, payload.token);
-        },
-        onError: () => {
-          window.alert('Khalti payment failed. Your order remains pending.');
-        },
-        onClose: () => undefined,
-      },
-    });
-    checkout.show({ amount: Math.round(total * 100) });
-  }
-
-  async function verifyKhaltiPayment(orderId: string, token: string) {
-    try {
-      await shopApi.verifyKhaltiPayment(orderId, token);
-      void queryClient.invalidateQueries({ queryKey: ['orders'] });
-      void navigate(`/orders/${orderId}`);
-    } catch (error) {
-      window.alert(
-        error instanceof Error
-          ? error.message
-          : 'Khalti payment verification failed',
-      );
-    }
-  }
 
   if (cart.isLoading) return <Loading label="Preparing checkout…" />;
   if (cart.isError) return <ErrorMessage message={cart.error.message} />;
@@ -101,10 +39,7 @@ export function CheckoutPage() {
     return (
       <main className="mx-auto max-w-3xl p-8">
         <ErrorMessage message="Your cart is empty." />
-        <Link
-          className="mt-4 inline-block text-rose-700 underline"
-          to="/products"
-        >
+        <Link className="mt-4 inline-block text-black underline" to="/products">
           Browse products
         </Link>
       </main>
@@ -146,11 +81,18 @@ export function CheckoutPage() {
             <option value="khalti">Khalti</option>
           </select>
         </label>
+        {paymentMethod === 'khalti' && (
+          <p className="rounded-lg bg-amber-50 p-3 text-sm text-black">
+            Khalti checkout is not connected. Continuing will create a pending
+            order and open Khalti&apos;s website; payment will not be collected
+            or confirmed by this store.
+          </p>
+        )}
         {order.isError && (
           <p className="text-sm text-red-700">{order.error.message}</p>
         )}
         <button
-          className="w-full rounded-lg bg-rose-700 px-5 py-3 font-bold text-white disabled:opacity-50"
+          className="w-full rounded-lg bg-amber-500 px-5 py-3 font-bold text-black disabled:opacity-50"
           disabled={order.isPending}
           type="submit"
         >
