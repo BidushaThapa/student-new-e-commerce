@@ -26,7 +26,7 @@ export function OrdersPage() {
       <div className="mt-8 space-y-4">
         {query.data.map((order) => (
           <Link
-            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-rose-300"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-amber-500"
             key={order.id}
             to={`/orders/${order.id}`}
           >
@@ -36,7 +36,7 @@ export function OrdersPage() {
                 {new Date(order.orderDate).toLocaleDateString()}
               </p>
             </div>
-            <span className="rounded-full bg-rose-50 px-3 py-1 text-sm font-bold capitalize text-rose-700">
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold capitalize text-black">
               {order.status}
             </span>
             <strong>${Number(order.totalAmount).toFixed(2)}</strong>
